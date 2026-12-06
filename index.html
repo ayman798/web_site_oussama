@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <title>UrbanWear - Boutique de vêtements</title>
+ <link rel="stylesheet" href="css/style.css">
+ <!-- Appel du code JS à partir d'un fichier .js (cours JS, 4ème méthode) -->
+ <script type="text/javascript" src="js/script.js"></script>
+</head>
+<body>
+
+ <header id="haut">
+  <p class="slogan">Mode &amp; vêtements - Collection 2026</p>
+  <h1 class="logo">Urban<span>Wear</span></h1>
+
+  <!-- Barre de navigation -->
+  <nav>
+   <ul class="menu">
+    <li><a href="index.html" title="">Accueil</a></li>
+    <li><a href="#profil" title="">Mon profil</a></li>
+    <li class="services">
+     <a href="#produits" title="">Collection</a>
+     <ul class="sous-menu">
+      <li><a href="#p0" title="">Hauts</a></li>
+      <li><a href="#p1" title="">Bas</a></li>
+      <li><a href="#p3" title="">Robes et vestes</a></li>
+      <li><a href="#p5" title="">Accessoires</a></li>
+     </ul>
+    </li>
+    <li><a href="mailto:contact@urbanwear.tn" title="">Contact</a></li>
+   </ul>
+  </nav>
+ </header>
+
+ <section class="intro">
+  <p class="lettre">
+   Bienvenue chez UrbanWear, votre boutique de vêtements.<br>
+   Remplissez d'abord votre profil client, puis choisissez un article, sa taille et la quantité,
+   et cliquez sur «&nbsp;Acheter&nbsp;» : votre facture s'affiche aussitôt.
+  </p>
+ </section>
+
+ <!-- Profil du client -->
+ <h2 class="titre" id="profil"><span>Profil du client</span></h2>
+
+ <section class="profil">
+  <form id="monForm" name="monForm">
+
+   <div class="colonnes">
+   <fieldset>
+    <legend>Votre identité</legend>
+
+    <p>Civilité :</p>
+    <input type="radio" name="civ" value="Madame" id="civMme" checked="checked" />
+    <label for="civMme" class="inline">Madame</label>
+    <input type="radio" name="civ" value="Monsieur" id="civM" />
+    <label for="civM" class="inline">Monsieur</label>
+
+    <label for="prenom">Prénom :</label>
+    <input type="text" name="prenom" id="prenom" size="20" maxlength="40" placeholder="votre prénom" required />
+
+    <label for="nom">Nom :</label>
+    <input type="text" name="nom" id="nom" size="20" maxlength="40" placeholder="votre nom" required />
+
+    <label for="style">Votre style préféré :</label>
+    <select name="style" id="style">
+     <option value="Décontracté">Décontracté</option>
+     <option value="Chic">Chic</option>
+     <option value="Sportswear">Sportswear</option>
+     <option value="Streetwear">Streetwear</option>
+    </select>
+   </fieldset>
+
+   <fieldset>
+    <legend>Vos coordonnées</legend>
+
+    <label for="email">Votre email :</label>
+    <input type="email" name="email" id="email" size="20" maxlength="40" placeholder="exemple@mail.com" required />
+
+    <label for="tel">Num TEL :</label>
+    <input type="tel" name="tel" id="tel" size="20" maxlength="10" placeholder="xx xxx xxx"
+           pattern="[0-9]{2} [0-9]{3} [0-9]{3}" required />
+
+    <label for="adresse">Adresse de livraison :</label>
+    <input type="text" name="adresse" id="adresse" size="20" maxlength="60" placeholder="rue, numéro" required />
+
+    <label for="ville">Ville :</label>
+    <select name="ville" id="ville">
+     <option value="Sousse">Sousse</option>
+     <option value="Tunis">Tunis</option>
+     <option value="Sfax">Sfax</option>
+     <option value="Monastir">Monastir</option>
+     <option value="Nabeul">Nabeul</option>
+     <option value="Autre">Autre</option>
+    </select>
+   </fieldset>
+   </div>
+
+   <p id="etatNon" class="attente">Profil non enregistré : remplissez le formulaire pour pouvoir acheter.</p>
+   <p id="etatOui" class="cache">&#10003; Profil enregistré : vous pouvez acheter.</p>
+
+   <p class="center">
+    <input type="button" class="bouton" value="Enregistrer" onclick="enregistrerProfil()" />
+    <input type="reset" class="bouton second" value="Annuler" onclick="effacerProfil()" />
+   </p>
+  </form>
+ </section>
+
+ <h2 class="titre" id="produits"><span>Notre collection</span></h2>
+
+ <main>
+  <script type="text/javascript">
+   // Les cartes produits sont écrites avec document.write() et une boucle for
+   afficherProduits();
+  </script>
+ </main>
+
+ <footer id="contact">
+  <p>&copy; 2026 - Créé avec <span class="coeur">&hearts;</span> par UrbanWear</p>
+ </footer>
+
+</body>
+</html>

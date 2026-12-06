@@ -1,0 +1,448 @@
+/*------------------------------------------------------*/
+/*------------------Corps du document-------------------*/
+/*------------------------------------------------------*/
+:root {
+ --creme: #f7f1e8;
+ --papier: #fffdf9;
+ --encre: #2b2622;
+ --terre: #c8553d;
+ --terre-fonce: #a8402b;
+ --sable: #d8cbb8;
+ --gris: #7a6f64;
+ --olive: #6f7f4f;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+ font-family: Georgia, 'Times New Roman', serif;
+ background-color: var(--creme);
+ color: var(--encre);
+ margin: 0;
+ padding: 0;
+ text-align: center;
+}
+
+/*------------------------------------------------------*/
+/*------------------Entête de page----------------------*/
+/*------------------------------------------------------*/
+header {
+ background-color: var(--papier);
+ border-bottom: 1px solid var(--sable);
+ padding: 18px 0 0 0;
+ position: relative;
+ z-index: 10;                   /* le sous-menu passe au-dessus des cartes */
+}
+.slogan {
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 12px;
+ text-transform: uppercase;
+ letter-spacing: 4px;
+ color: var(--gris);
+ margin: 0;
+}
+.logo {
+ font-size: 3.2em;
+ font-weight: normal;
+ font-style: italic;
+ letter-spacing: 2px;
+ margin: 5px 0 10px 0;
+}
+.logo span {
+ color: var(--terre);
+ font-style: normal;
+ font-weight: bold;
+}
+
+/*------------------------------------------------------*/
+/*---------------Barre de navigation--------------------*/
+/*------------------------------------------------------*/
+.menu {
+ list-style-type: none;
+ margin: 0;
+ padding: 0;
+ border-top: 1px solid var(--sable);
+}
+.menu>li {
+ display: inline-block;
+ margin: 0 8px;
+}
+.menu>li>a {
+ display: inline-block;
+ text-decoration: none;
+ color: var(--encre);
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 13px;
+ text-transform: uppercase;
+ letter-spacing: 3px;
+ padding: 16px 14px;
+ border-bottom: 3px solid transparent;   /* trait qui apparaît au survol */
+ transition: color 0.3s ease, border-color 0.3s ease;
+}
+.menu>li:hover>a {
+ color: var(--terre);
+ border-bottom-color: var(--terre);
+}
+.services {
+ position: relative;
+}
+.sous-menu {
+ list-style-type: none;
+ position: absolute;
+ top: 100%;
+ left: 50%;
+ width: 210px;
+ margin: 0;
+ padding: 5px 0;
+ background-color: var(--papier);
+ border: 1px solid var(--sable);
+ box-shadow: 0 10px 25px rgba(43, 38, 34, 0.15);
+ opacity: 0;                    /* caché par défaut */
+ visibility: hidden;
+ transform: translateX(-50%);
+ transition: opacity 0.3s ease, visibility 0.3s;
+}
+.services:hover>.sous-menu {
+ opacity: 1;
+ visibility: visible;
+}
+.sous-menu>li>a {
+ display: block;
+ text-decoration: none;
+ color: var(--encre);
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 14px;
+ padding: 11px 0;
+ transition: background-color 0.3s ease, color 0.3s ease;
+}
+.sous-menu>li>a:hover {
+ background-color: var(--encre);
+ color: var(--creme);
+}
+
+/*------------------------------------------------------*/
+/*------------------Introduction------------------------*/
+/*------------------------------------------------------*/
+.intro {
+ max-width: 640px;
+ margin: 45px auto 10px auto;
+ padding: 0 20px;
+ border-top: 1px solid var(--encre);
+ border-bottom: 1px solid var(--encre);
+}
+.intro p {
+ font-size: 19px;
+ font-style: italic;
+ line-height: 1.7;
+ color: var(--gris);
+}
+.lettre::first-letter {
+ font-size: 2.6em;
+ font-style: normal;
+ font-weight: bold;
+ color: var(--terre);
+}
+
+.titre {
+ font-weight: normal;
+ font-size: 150%;
+ text-transform: uppercase;
+ letter-spacing: 6px;
+ margin: 60px 20px 0 20px;
+}
+.titre span {
+ padding-bottom: 8px;
+ border-bottom: 2px solid var(--terre);
+}
+
+/*------------------------------------------------------*/
+/*-----------------Cartes produits----------------------*/
+/*------------------------------------------------------*/
+main {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+ gap: 50px 35px;
+ max-width: 1150px;
+ margin: 40px auto 0 auto;
+ padding: 0 30px;
+}
+.carte {
+ background-color: transparent;     /* pas de boîte : l'article est posé sur la page */
+ text-align: center;
+}
+.vitrine {
+ overflow: hidden;
+ background-color: var(--papier);
+}
+.carte img {
+ display: block;
+ width: 100%;
+ height: auto;
+ aspect-ratio: 1 / 1;
+ object-fit: cover;
+ cursor: pointer;
+ transition: transform 0.6s ease;
+}
+.carte img:hover {
+ transform: scale(1.08);
+}
+.infos {
+ padding: 18px 5px 0 5px;
+}
+.carte h2 {
+ font-size: 1.35em;
+ font-weight: normal;
+ margin: 0 0 6px 0;
+}
+.carte p {
+ font-size: 15px;
+ line-height: 1.5;
+ color: var(--gris);
+ margin: 0 0 8px 0;
+}
+.desc {
+ min-height: 66px;
+}
+.carte .prix {
+ font-size: 22px;
+ font-style: italic;
+ color: var(--terre);
+}
+.choix {
+ margin-bottom: 14px;
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 14px;
+}
+
+/*------------------------------------------------------*/
+/*-----------------Champs de saisie---------------------*/
+/*------------------------------------------------------*/
+label {
+ margin-top: 10px;
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 14px;
+}
+input[type=number] {
+ background-color: var(--papier);
+ padding: 5px;
+ border: 1px solid var(--encre);
+ border-radius: 0;
+ width: 60px;
+ font-size: 15px;
+}
+input:focus, select:focus {
+ background-color: white;
+ border-color: var(--terre);
+ outline: none;
+}
+
+/*------------------------------------------------------*/
+/*-----------------Bouton-------------------------------*/
+/*------------------------------------------------------*/
+.bouton {
+ display: inline-block;
+ background-color: var(--encre);
+ color: var(--creme);
+ text-decoration: none;
+ border: 1px solid var(--encre);
+ font-size: 13px;
+ font-family: 'Segoe UI', Arial, sans-serif;
+ text-transform: uppercase;
+ letter-spacing: 3px;
+ padding: 13px 34px;
+ border-radius: 0;
+ cursor: pointer;
+ transition: background-color 0.3s ease, color 0.3s ease, letter-spacing 0.3s ease;
+}
+.bouton:hover {
+ background-color: var(--terre);
+ border-color: var(--terre);
+ color: white;
+ letter-spacing: 4px;
+}
+.bouton:active {
+ background-color: var(--terre-fonce);
+}
+.bouton.second {
+ background-color: transparent;
+ color: var(--encre);
+}
+.bouton.second:hover {
+ background-color: var(--encre);
+ border-color: var(--encre);
+ color: var(--creme);
+}
+
+/*------------------------------------------------------*/
+/*-----------------Facture------------------------------*/
+/*------------------------------------------------------*/
+.facture {
+ background-color: var(--papier);
+ border: 1px solid var(--encre);
+ outline: 6px solid var(--creme);
+ outline-offset: -12px;               /* double cadre façon papier à lettre */
+ max-width: 640px;
+ margin: 40px auto;
+ padding: 30px 40px 35px 40px;
+ text-align: left;
+}
+.facture h2 {
+ font-weight: normal;
+ font-style: italic;
+ color: var(--terre);
+ text-align: center;
+}
+.facture p {
+ font-size: 16px;
+ line-height: 1.6;
+}
+.facture .bouton {
+ display: block;
+ width: 240px;
+ margin: 25px auto 0 auto;
+ padding: 13px 0;
+ text-align: center;
+}
+table {
+ border-collapse: collapse;
+ border-color: var(--sable);
+}
+table caption {
+ font-style: italic;
+ margin-bottom: 8px;
+}
+th {
+ background-color: var(--encre);
+ color: var(--creme);
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 13px;
+ font-weight: normal;
+ text-transform: uppercase;
+ letter-spacing: 1px;
+}
+tfoot td {
+ background-color: var(--creme);
+}
+tr.total td {
+ background-color: var(--terre);
+ color: white;
+ font-weight: bold;
+}
+.note {
+ color: var(--olive);
+ font-style: italic;
+}
+
+/*------------------------------------------------------*/
+/*------------------Pied de page------------------------*/
+/*------------------------------------------------------*/
+footer {
+ background-color: var(--encre);
+ color: var(--sable);
+ padding: 28px 0;
+ margin-top: 70px;
+ font-family: 'Segoe UI', Arial, sans-serif;
+ font-size: 13px;
+ letter-spacing: 2px;
+ text-transform: uppercase;
+ text-align: center;
+}
+footer p {
+ margin: 0;
+}
+.coeur {
+ font-size: 20px;
+ color: var(--terre);
+}
+
+/*------------------------------------------------------*/
+/*-----------------Profil du client---------------------*/
+/*------------------------------------------------------*/
+.profil {
+ background-color: var(--papier);
+ border: 1px solid var(--sable);
+ max-width: 760px;
+ margin: 30px auto;
+ padding: 25px 30px;
+ text-align: left;
+}
+.colonnes {                       /* deux fieldsets côte à côte */
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+ gap: 25px;
+}
+fieldset {
+ padding: 0 20px 20px 20px;
+ margin: 0;
+ border: none;
+ border-top: 2px solid var(--encre);
+}
+legend {
+ font-style: italic;
+ font-size: 1.15em;
+ color: var(--terre);
+ padding: 0 10px 0 0;
+}
+.profil label {
+ display: block;
+ margin-top: 12px;
+}
+.profil label.inline {
+ display: inline;
+ margin-right: 30px;
+}
+input[type=text], input[type=email], input[type=tel], select {
+ background-color: var(--papier);
+ padding: 7px 4px;
+ border: none;
+ border-bottom: 1px solid var(--encre);   /* champs "soulignés" */
+ border-radius: 0;
+ width: 100%;
+ font-size: 15px;
+ font-family: Georgia, serif;
+}
+select {
+ margin-top: 5px;
+}
+.choix select {
+ width: auto;
+ margin: 0;
+ border: 1px solid var(--encre);
+ padding: 5px;
+}
+input[type=radio] {
+ accent-color: var(--terre);
+ width: auto;
+}
+.center {
+ text-align: center;
+}
+.profil .bouton {
+ margin: 0 6px;
+}
+
+/* messages d'état du profil (classe changée par JavaScript) */
+.cache {
+ display: none;
+}
+.attente {
+ color: var(--terre-fonce);
+ font-style: italic;
+ text-align: center;
+}
+.ok {
+ color: var(--olive);
+ font-weight: bold;
+ text-align: center;
+}
+
+/*------------------------------------------------------*/
+/*-----------------Écrans étroits-----------------------*/
+/*------------------------------------------------------*/
+@media (max-width: 700px) {
+ .logo { font-size: 2.4em; }
+ .menu>li { margin: 0; }
+ .menu>li>a { padding: 12px 8px; letter-spacing: 1px; }
+ .titre { letter-spacing: 3px; }
+ .facture { margin: 20px 10px; padding: 20px; }
+ .profil { margin: 20px 10px; padding: 15px; }
+}
